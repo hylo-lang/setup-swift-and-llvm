@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # Covers the workflows in .github/workflows and the action's own action.yml.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Only propose releases that are at least a week old, so that broken or compromised releases
+    # are more likely to be noticed and withdrawn before they reach us.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]

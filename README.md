@@ -24,6 +24,12 @@ Disclaimer: developed using AI, with careful manual and AI-assisted review.
     llvm-build-config: MinSizeRel # or Debug
 ```
 
+Prefer pinning the action to a commit, and let Dependabot keep it up to date:
+
+```yaml
+- uses: hylo-lang/setup-swift-and-llvm@<commit> # v1.0.0
+```
+
 ## Inputs
 
 | Name                 | Required | Default         | Description                                                                         |
@@ -43,3 +49,14 @@ Disclaimer: developed using AI, with careful manual and AI-assisted review.
 | `llvm-pkg-config-directory` | The directory containing `llvm.pc` of the installed LLVM.      |
 | `llvm-cmake-directory`      | The directory containing `LLVMConfig.cmake` of the installed LLVM. |
 | `lld-cmake-directory`       | The directory containing `LLDConfig.cmake` of the installed LLVM.  |
+
+## Testing
+
+[The test workflow](.github/workflows/test.yml) runs the action on every supported runner, for both
+LLVM build configurations. It then builds [a package](Tests/CxxInteropSmokeTest) in which Swift
+calls, through C++ interop, C++ code that uses LLVM's C and C++ APIs. That checks that the C++
+standard library, the selected MSVC and Windows SDK, and LLVM's headers and libraries work together.
+
+## Releasing
+
+Tag the release `vX.Y.Z`, create a GitHub release from it, and move the `vX` tag to the same commit.

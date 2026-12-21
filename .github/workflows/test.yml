@@ -5,6 +5,13 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     strategy:
@@ -16,7 +23,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./
         id: setup
@@ -39,3 +46,7 @@ jobs:
           mkdir smoke && cd smoke
           swift package init --type executable --name Smoke
           swift build
+
+      - name: Build and run a Swift package using LLVM through C++ interop
+        shell: bash
+        run: swift run --package-path Tests/CxxInteropSmokeTest Smoke "$(llvm-config --version)"
