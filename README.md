@@ -14,6 +14,8 @@ GitHub-hosted runners select by default:
 LLVM is installed with [hylo-lang/get-llvm](https://github.com/hylo-lang/get-llvm), and is added
 to `PATH` and `PKG_CONFIG_PATH`.
 
+Disclaimer: developed using AI, with careful manual and AI-assisted review.
+
 ## Usage
 
 ```yaml
