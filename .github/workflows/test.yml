@@ -1,0 +1,41 @@
+name: Test
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-26-intel, ubuntu-24.04, ubuntu-24.04-arm, windows-2025, windows-11-arm]
+        llvm-build-config: [MinSizeRel, Debug]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: ./
+        id: setup
+        with:
+          llvm-build-config: ${{ matrix.llvm-build-config }}
+
+      - name: Check the installed tools
+        shell: bash
+        run: |
+          set -eux
+          swift --version
+          llvm-config --version
+          test -f "${{ steps.setup.outputs.llvm-pkg-config-directory }}/llvm.pc"
+          test -f "${{ steps.setup.outputs.llvm-cmake-directory }}/LLVMConfig.cmake"
+
+      - name: Build a Swift package
+        shell: bash
+        run: |
+          set -eux
+          mkdir smoke && cd smoke
+          swift package init --type executable --name Smoke
+          swift build
