@@ -5,6 +5,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Only propose releases that are at least a week old, so that broken or compromised releases
+    # are more likely to be noticed and withdrawn before they reach us.
+    cooldown:
+      default-days: 7
     groups:
       github-actions:
         patterns: ["*"]
