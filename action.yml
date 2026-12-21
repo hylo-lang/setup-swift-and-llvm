@@ -42,7 +42,7 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: SwiftyLab/setup-swift@latest
+    - uses: SwiftyLab/setup-swift@d60245579ea3836a3f2fa65ebbe1e8891d577c76 # v1.14.2
       with:
         swift-version: ${{ inputs.swift-version }}
 
@@ -91,7 +91,7 @@ runs:
           throw "Expected MSVC 14.44.x and UCRT 10.0.26100.0"
         }
 
-    - uses: hylo-lang/get-llvm@6a49368ad6b8b735b444d4b9840b0bc466e7875a # v0.4.0
+    - uses: hylo-lang/get-llvm@6a49368ad6b8b735b444d4b9840b0bc466e7875a # 0.4.0
       id: get-llvm
       with:
         llvmVersion: ${{ inputs.llvm-version }}
